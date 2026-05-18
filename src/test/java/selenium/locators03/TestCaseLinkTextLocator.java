@@ -15,6 +15,8 @@ Click: Register again using linkText().*/
 package selenium.locators03;
 
 import java.time.Duration;
+import java.util.List;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -38,39 +40,44 @@ public class TestCaseLinkTextLocator
 		//driver.manage().window().maximize();
 		
 		driver.get("https://demo.nopcommerce.com/");
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
 		
-		WebElement link1 = driver.findElement(By.linkText("Register"));
-		link1.click();
+		List<WebElement> allLink = driver.findElements(By.tagName("a"));
+		System.out.println("Total links are: " + allLink.size());
 		
-		driver.navigate().back();
-		
-		WebElement link2 = driver.findElement(By.linkText("Log in"));
-		link2.click();
-		
-		String url=driver.getCurrentUrl();
-		System.out.println("After clicked on login, the current url is: " + url);
-		
-		String title = driver.getTitle();
-		System.out.println("After clicked on login, the current page title is:" + title);
-		
-		if(title.contains("Login"))
+		for (WebElement link : allLink) 
 		{
-			System.out.println("Login Page open successfully");
-		}
-		else
-		{
-			System.out.println("Login Page not open");
+			String text = link.getText();
+			System.out.println(text);
 		}
 		
-		driver.navigate().back();
-		WebElement link3 = driver.findElement(By.linkText("Shopping cart (0)"));
-		link3.click();
 		
-		driver.navigate().back();
-		driver.findElement(By.linkText("Register")).click();
-		
-		driver.quit();
+		  WebElement link1 = driver.findElement(By.linkText("Register"));
+		  link1.click();
+		  
+		  driver.navigate().back();
+		  
+		  WebElement link2 = driver.findElement(By.linkText("Log in")); link2.click();
+		  
+		  String url=driver.getCurrentUrl();
+		  System.out.println("After clicked on login, the current url is: " + url);
+		  
+		  String title = driver.getTitle();
+		  System.out.println("After clicked on login, the current page title is:" +
+		  title);
+		  
+		  if(title.contains("Login")) {
+		  System.out.println("Login Page open successfully"); } else {
+		  System.out.println("Login Page not open"); }
+		  
+		  driver.navigate().back(); WebElement link3 =
+		  driver.findElement(By.linkText("Shopping cart (0)")); link3.click();
+		  
+		  driver.navigate().back();
+		  driver.findElement(By.linkText("Register")).click();
+		  
+		  driver.quit();
+		 
 
 	}
 
